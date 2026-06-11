@@ -31,22 +31,22 @@ export function GameplayPulserelayCanary({ actions, runtime }: GameplayPulserela
       <svg className="absolute inset-0 w-full h-full" height="100%" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 800" width="100%">
       <defs>
       <filter height="200%" id="neon-glow" width="200%" x="-50%" y="-50%">
-      <fegaussianblur in="SourceGraphic" result="blur1" stddeviation="4"></fegaussianblur>
-      <fegaussianblur in="SourceGraphic" result="blur2" stddeviation="8"></fegaussianblur>
-      <femerge>
-      <femergenode in="blur2"></femergenode>
-      <femergenode in="blur1"></femergenode>
-      <femergenode in="SourceGraphic"></femergenode>
-      </femerge>
+      <feGaussianBlur in="SourceGraphic" result="blur1" stddeviation="4"></feGaussianBlur>
+      <feGaussianBlur in="SourceGraphic" result="blur2" stddeviation="8"></feGaussianBlur>
+      <feMerge>
+      <feMergeNode in="blur2"></feMergeNode>
+      <feMergeNode in="blur1"></feMergeNode>
+      <feMergeNode in="SourceGraphic"></feMergeNode>
+      </feMerge>
       </filter>
       <filter height="200%" id="neon-glow-secondary" width="200%" x="-50%" y="-50%">
-      <fegaussianblur in="SourceGraphic" result="blur1" stddeviation="4"></fegaussianblur>
-      <fegaussianblur in="SourceGraphic" result="blur2" stddeviation="8"></fegaussianblur>
-      <femerge>
-      <femergenode in="blur2"></femergenode>
-      <femergenode in="blur1"></femergenode>
-      <femergenode in="SourceGraphic"></femergenode>
-      </femerge>
+      <feGaussianBlur in="SourceGraphic" result="blur1" stddeviation="4"></feGaussianBlur>
+      <feGaussianBlur in="SourceGraphic" result="blur2" stddeviation="8"></feGaussianBlur>
+      <feMerge>
+      <feMergeNode in="blur2"></feMergeNode>
+      <feMergeNode in="blur1"></feMergeNode>
+      <feMergeNode in="SourceGraphic"></feMergeNode>
+      </feMerge>
       </filter>
       </defs>
       {/* Inactive/Background Rails */}
