@@ -1,0 +1,78 @@
+[
+  {
+    "screenId": "8485dcb818f1485b859f364a957cd8e2",
+    "title": "Gameplay - PulseRelay Canary",
+    "componentName": "GameplayPulserelayCanary",
+    "file": "src/screens/GameplayPulserelayCanary.tsx",
+    "buttons": 6,
+    "inputs": 0,
+    "links": 0,
+    "actions": [
+      {
+        "id": "pause-1",
+        "kind": "button",
+        "label": "Pause",
+        "index": 0
+      },
+      {
+        "id": "replay-2",
+        "kind": "button",
+        "label": "Replay",
+        "index": 1
+      },
+      {
+        "id": "settings-3",
+        "kind": "button",
+        "label": "Settings",
+        "index": 2
+      },
+      {
+        "id": "initiate-routing-4",
+        "kind": "button",
+        "label": "INITIATE_ROUTING",
+        "index": 3
+      },
+      {
+        "id": "resume-link-5",
+        "kind": "button",
+        "label": "RESUME_LINK",
+        "index": 4
+      },
+      {
+        "id": "abort-sequence-6",
+        "kind": "button",
+        "label": "ABORT_SEQUENCE",
+        "index": 5
+      }
+    ]
+  },
+  {
+    "screenId": "be54ea26a9ad4fadb480f55181882af5",
+    "title": "Game Settings - PulseRelay Canary",
+    "componentName": "GameSettingsPulserelayCanary",
+    "file": "src/screens/GameSettingsPulserelayCanary.tsx",
+    "buttons": 3,
+    "inputs": 3,
+    "links": 0,
+    "actions": [
+      {
+        "id": "reset-to-defaults-1",
+        "kind": "button",
+        "label": "RESET TO DEFAULTS",
+        "index": 0
+      },
+      {
+        "id": "return-to-gameplay-2",
+        "kind": "button",
+        "label": "RETURN_TO_GAMEPLAY",
+        "index": 1
+      },
+      {
+        "id": "save-preferences-3",
+        "kind": "button",
+        "label": "SAVE_PREFERENCES",
+        "index": 2
+      }
+    ]
+  }
+]
