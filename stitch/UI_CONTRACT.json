@@ -1,0 +1,159 @@
+[
+  {
+    "screenId": "8485dcb818f1485b859f364a957cd8e2",
+    "screenTitle": "Gameplay - PulseRelay Canary",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "btn-pause",
+        "line": 223
+      },
+      {
+        "type": "button",
+        "label": "replay",
+        "line": 226
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 229
+      },
+      {
+        "type": "button",
+        "label": "INITIATE_ROUTING",
+        "line": 288
+      },
+      {
+        "type": "button",
+        "label": "RESUME_LINK",
+        "line": 301
+      },
+      {
+        "type": "button",
+        "label": "ABORT_SEQUENCE",
+        "line": 304
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "btn-pause",
+        "line": 223
+      },
+      {
+        "type": "button",
+        "label": "replay",
+        "line": 226
+      },
+      {
+        "type": "button",
+        "label": "settings",
+        "line": 229
+      },
+      {
+        "type": "button",
+        "label": "INITIATE_ROUTING",
+        "line": 288
+      },
+      {
+        "type": "button",
+        "label": "RESUME_LINK",
+        "line": 301
+      },
+      {
+        "type": "button",
+        "label": "ABORT_SEQUENCE",
+        "line": 304
+      }
+    ],
+    "inputs": [],
+    "hardcodedData": [],
+    "totalInteractive": 6,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  },
+  {
+    "screenId": "be54ea26a9ad4fadb480f55181882af5",
+    "screenTitle": "Game Settings - PulseRelay Canary",
+    "deviceType": "DESKTOP",
+    "elements": [
+      {
+        "type": "button",
+        "label": "RESET TO DEFAULTS",
+        "line": 334
+      },
+      {
+        "type": "button",
+        "label": "RETURN_TO_GAMEPLAY",
+        "line": 339
+      },
+      {
+        "type": "button",
+        "label": "SAVE_PREFERENCES",
+        "line": 342
+      },
+      {
+        "type": "input",
+        "label": "range",
+        "inputType": "range",
+        "line": 274
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 289
+      },
+      {
+        "type": "input",
+        "label": "range",
+        "inputType": "range",
+        "line": 302
+      }
+    ],
+    "navigation": [],
+    "buttons": [
+      {
+        "type": "button",
+        "label": "RESET TO DEFAULTS",
+        "line": 334
+      },
+      {
+        "type": "button",
+        "label": "RETURN_TO_GAMEPLAY",
+        "line": 339
+      },
+      {
+        "type": "button",
+        "label": "SAVE_PREFERENCES",
+        "line": 342
+      }
+    ],
+    "inputs": [
+      {
+        "type": "input",
+        "label": "range",
+        "inputType": "range",
+        "line": 274
+      },
+      {
+        "type": "input",
+        "label": "checkbox",
+        "inputType": "checkbox",
+        "line": 289
+      },
+      {
+        "type": "input",
+        "label": "range",
+        "inputType": "range",
+        "line": 302
+      }
+    ],
+    "hardcodedData": [],
+    "totalInteractive": 6,
+    "requiresRouter": false,
+    "requiresDragDrop": false
+  }
+]
