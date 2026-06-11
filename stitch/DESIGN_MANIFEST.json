@@ -1,0 +1,24 @@
+[
+  {
+    "screenId": "8485dcb818f1485b859f364a957cd8e2",
+    "title": "Gameplay - PulseRelay Canary",
+    "htmlFile": "8485dcb818f1485b859f364a957cd8e2.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sX2M2YjZhMTUzOWE0NjRkNmRiZmE4OTgxN2QyZTJkODVhEgsSBxCN19Wi9xcYAZIBIwoKcHJvamVjdF9pZBIVQhM3MjM0MDYxNDU2Mzk2NzgxNDIz&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/pulserelay-canary-a11c84af/stitch/8485dcb818f1485b859f364a957cd8e2.html",
+    "surfaceIds": [
+      "SURF_GAMEPLAY"
+    ]
+  },
+  {
+    "screenId": "be54ea26a9ad4fadb480f55181882af5",
+    "title": "Game Settings - PulseRelay Canary",
+    "htmlFile": "be54ea26a9ad4fadb480f55181882af5.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzFkNWU5ZGUwNjk3ZjQ0NzJhMjRhOGZjMjE0NzY4ZGJiEgsSBxCN19Wi9xcYAZIBIwoKcHJvamVjdF9pZBIVQhM3MjM0MDYxNDU2Mzk2NzgxNDIz&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/pulserelay-canary-a11c84af/stitch/be54ea26a9ad4fadb480f55181882af5.html",
+    "surfaceIds": [
+      "SURF_GAME_SETTINGS"
+    ]
+  }
+]

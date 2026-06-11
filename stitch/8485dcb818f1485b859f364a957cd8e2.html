@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gameplay - PulseRelay Canary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error-container": "#93000a",
+                        "surface-tint": "#00dbe7",
+                        "background": "#131315",
+                        "secondary-fixed-dim": "#ebb2ff",
+                        "tertiary-fixed-dim": "#ffba20",
+                        "on-primary": "#00363a",
+                        "surface-variant": "#353437",
+                        "secondary-fixed": "#f8d8ff",
+                        "primary-fixed-dim": "#00dbe7",
+                        "surface-container": "#201f21",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#1c1b1d",
+                        "primary": "#e1fdff",
+                        "tertiary-container": "#ffd58c",
+                        "on-secondary": "#520071",
+                        "surface-bright": "#39393b",
+                        "secondary-container": "#ce5dff",
+                        "on-tertiary-fixed-variant": "#5e4200",
+                        "tertiary-fixed": "#ffdea8",
+                        "primary-fixed": "#74f5ff",
+                        "outline-variant": "#3a494b",
+                        "on-tertiary-container": "#7e5900",
+                        "on-secondary-container": "#480064",
+                        "surface-container-highest": "#353437",
+                        "inverse-on-surface": "#313032",
+                        "surface-container-lowest": "#0e0e10",
+                        "on-background": "#e5e1e4",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#fff6ed",
+                        "on-tertiary": "#412d00",
+                        "primary-container": "#00f2ff",
+                        "surface-container-high": "#2a2a2c",
+                        "on-surface-variant": "#b9cacb",
+                        "on-secondary-fixed": "#320047",
+                        "inverse-surface": "#e5e1e4",
+                        "on-primary-fixed": "#002022",
+                        "on-tertiary-fixed": "#271900",
+                        "outline": "#849495",
+                        "on-secondary-fixed-variant": "#74009f",
+                        "secondary": "#ebb2ff",
+                        "inverse-primary": "#00696f",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-primary-container": "#006a71",
+                        "on-error": "#690005",
+                        "surface": "#131315",
+                        "on-surface": "#e5e1e4",
+                        "surface-dim": "#131315"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "unit": "4px",
+                        "node-gap": "32px",
+                        "gutter": "16px",
+                        "hud-padding": "12px",
+                        "margin-edge": "24px"
+                    },
+                    fontFamily: {
+                        "label-caps": ["JetBrains Mono", "monospace"],
+                        "stats-lg": ["JetBrains Mono", "monospace"],
+                        "headline-md-mobile": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "body-fixed": ["JetBrains Mono", "monospace"]
+                    },
+                    fontSize: {
+                        "label-caps": ["11px", { lineHeight: "1.0", letterSpacing: "0.1em", fontWeight: "700" }],
+                        "stats-lg": ["32px", { lineHeight: "1.0", letterSpacing: "-0.05em", fontWeight: "500" }],
+                        "headline-md-mobile": ["20px", { lineHeight: "1.2", fontWeight: "600" }],
+                        "headline-md": ["24px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "display-lg": ["48px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "700" }],
+                        "body-fixed": ["14px", { lineHeight: "1.5", letterSpacing: "0em", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-surface');
+            overflow: hidden; /* Lock viewport for gameplay */
+        }
+        
+        /* Grid Background Pattern */
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, theme('colors.outline-variant') 1px, transparent 1px),
+                linear-gradient(to bottom, theme('colors.outline-variant') 1px, transparent 1px);
+            opacity: 0.1;
+        }
+
+        /* Signal Packet Animation */
+        .signal-pulse {
+            stroke-dasharray: 12 24;
+            animation: flow 1.5s linear infinite;
+        }
+        
+        .signal-pulse-fast {
+            stroke-dasharray: 8 16;
+            animation: flow 0.8s linear infinite;
+        }
+
+        @keyframes flow {
+            from { stroke-dashoffset: 36; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Node Breathing Animation */
+        .node-breath {
+            animation: breath 2s ease-in-out infinite alternate;
+            transform-origin: center;
+        }
+        
+        .node-breath-delay {
+            animation: breath 2s ease-in-out 1s infinite alternate;
+            transform-origin: center;
+        }
+
+        @keyframes breath {
+            0% { transform: scale(0.8) rotate(45deg); filter: drop-shadow(0 0 2px theme('colors.primary-fixed-dim')); opacity: 0.6; }
+            100% { transform: scale(1.1) rotate(45deg); filter: drop-shadow(0 0 10px theme('colors.primary-fixed-dim')); opacity: 1; }
+        }
+        
+        /* Interactive Button Hover Glow */
+        .btn-cyber {
+            transition: all 0.2s ease;
+        }
+        .btn-cyber:hover {
+            background-color: color-mix(in srgb, theme('colors.surface-tint') 10%, transparent);
+            box-shadow: 0 0 12px color-mix(in srgb, theme('colors.surface-tint') 50%, transparent);
+            text-shadow: 0 0 8px theme('colors.surface-tint');
+        }
+
+        /* Custom Scrollbar for hidden elements if they ever need it */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: theme('colors.surface-variant'); border-radius: 2px; }
+    </style>
+</head>
+<body class="relative w-screen h-screen antialiased select-none">
+<!-- 1. Background Layer (Grid & Base Void) -->
+<div class="absolute inset-0 grid-bg pointer-events-none z-0"></div>
+<!-- Optional: Atmospheric ambient glow behind everything -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary-fixed-dim/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+<!-- 2. Playfield Canvas (The 'Game') -->
+<div class="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+<svg class="absolute inset-0 w-full h-full" height="100%" preserveaspectratio="xMidYMid slice" viewbox="0 0 1200 800" width="100%">
+<defs>
+<filter height="200%" id="neon-glow" width="200%" x="-50%" y="-50%">
+<fegaussianblur in="SourceGraphic" result="blur1" stddeviation="4"></fegaussianblur>
+<fegaussianblur in="SourceGraphic" result="blur2" stddeviation="8"></fegaussianblur>
+<femerge>
+<femergenode in="blur2"></femergenode>
+<femergenode in="blur1"></femergenode>
+<femergenode in="SourceGraphic"></femergenode>
+</femerge>
+</filter>
+<filter height="200%" id="neon-glow-secondary" width="200%" x="-50%" y="-50%">
+<fegaussianblur in="SourceGraphic" result="blur1" stddeviation="4"></fegaussianblur>
+<fegaussianblur in="SourceGraphic" result="blur2" stddeviation="8"></fegaussianblur>
+<femerge>
+<femergenode in="blur2"></femergenode>
+<femergenode in="blur1"></femergenode>
+<femergenode in="SourceGraphic"></femergenode>
+</femerge>
+</filter>
+</defs>
+<!-- Inactive/Background Rails -->
+<path class="text-surface-variant/40" d="M 100,400 L 300,400 L 450,250 L 800,250 L 950,400 L 1100,400" fill="none" stroke="currentColor" stroke-width="2"></path>
+<path class="text-surface-variant/40" d="M 300,400 L 450,550 L 600,550 L 650,500" fill="none" stroke="currentColor" stroke-width="2"></path>
+<path class="text-surface-variant/40" d="M 800,250 L 900,150 L 1100,150" fill="none" stroke="currentColor" stroke-width="2"></path>
+<path class="text-surface-variant/40" d="M 600,550 L 800,550 L 950,400" fill="none" stroke="currentColor" stroke-width="2"></path>
+<!-- Active Rails (Base Lines) -->
+<path class="text-primary-fixed-dim/30" d="M 100,400 L 300,400 L 450,550 L 600,550" fill="none" filter="url(#neon-glow)" stroke="currentColor" stroke-width="4"></path>
+<path class="text-secondary-fixed-dim/30" d="M 600,550 L 800,550 L 950,400 L 1100,400" fill="none" filter="url(#neon-glow-secondary)" stroke="currentColor" stroke-width="4"></path>
+<!-- Active Signals (Moving Packets) -->
+<path class="text-primary-fixed-dim signal-pulse" d="M 100,400 L 300,400 L 450,550 L 600,550" fill="none" filter="url(#neon-glow)" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>
+<path class="text-secondary-fixed-dim signal-pulse-fast" d="M 600,550 L 800,550 L 950,400 L 1100,400" fill="none" filter="url(#neon-glow-secondary)" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>
+<!-- Junction Nodes -->
+<!-- Inactive Nodes -->
+<rect class="text-surface-variant transform origin-[300px_400px] rotate-45" fill="currentColor" height="16" width="16" x="292" y="392"></rect>
+<rect class="text-surface-variant transform origin-[800px_250px] rotate-45" fill="currentColor" height="16" width="16" x="792" y="242"></rect>
+<rect class="text-surface-variant transform origin-[950px_400px] rotate-45" fill="currentColor" height="16" width="16" x="942" y="392"></rect>
+<!-- Active Nodes (Glowing/Breathing) -->
+<rect class="text-primary-fixed-dim node-breath transform origin-[450px_550px]" fill="currentColor" height="16" width="16" x="442" y="542"></rect>
+<rect class="text-secondary-fixed-dim node-breath-delay transform origin-[600px_550px]" fill="currentColor" height="16" width="16" x="592" y="542"></rect>
+<rect class="text-secondary-fixed-dim node-breath transform origin-[800px_550px]" fill="currentColor" height="16" width="16" x="792" y="542"></rect>
+<!-- End Points -->
+<circle class="text-primary-fixed-dim" cx="100" cy="400" fill="currentColor" filter="url(#neon-glow)" r="6"></circle>
+<circle class="text-secondary-fixed-dim" cx="1100" cy="400" fill="currentColor" filter="url(#neon-glow-secondary)" r="6"></circle>
+</svg>
+</div>
+<!-- 3. TopAppBar (Shared Component JSON definition used here for frame) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-edge h-16 bg-surface/10 backdrop-blur-md border-b border-outline-variant/15">
+<div class="font-display-lg text-headline-md tracking-tighter text-surface-tint drop-shadow-[0_0_8px_rgba(0,219,231,0.5)]">
+            PULSERELAY_CANARY
+        </div>
+<div class="flex items-center gap-unit">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-primary/10 hover:text-primary-fixed-dim transition-all duration-300 pointer-events-auto active:scale-95" id="btn-pause">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-primary/10 hover:text-primary-fixed-dim transition-all duration-300 pointer-events-auto active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">replay</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-primary/10 hover:text-primary-fixed-dim transition-all duration-300 pointer-events-auto active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+</button>
+</div>
+</header>
+<!-- 4. HUD Panels (Corners) -->
+<div class="absolute inset-0 z-40 pointer-events-none">
+<!-- Top Left: Score & Progress -->
+<div class="absolute top-[88px] left-margin-edge bg-surface-container-lowest/40 backdrop-blur-lg border border-outline-variant/30 rounded-lg p-hud-padding flex flex-col gap-2 pointer-events-auto shadow-lg min-w-[180px]">
+<div class="flex justify-between items-center w-full">
+<span class="font-label-caps text-label-caps text-tertiary-fixed-dim tracking-widest">STAGE: 04</span>
+<div class="w-2 h-2 rounded-sm bg-tertiary-fixed-dim animate-pulse shadow-[0_0_8px_rgba(255,186,32,0.6)]"></div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant/60">SCORE</span>
+<span class="font-stats-lg text-stats-lg text-primary-fixed-dim drop-shadow-[0_0_5px_rgba(0,219,231,0.6)] tracking-tight">12,450</span>
+</div>
+<!-- Micro stats -->
+<div class="flex justify-between border-t border-outline-variant/20 pt-2 mt-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant">MULTIPLIER</span>
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim">x4.2</span>
+</div>
+</div>
+<!-- Top Right: Signal Health -->
+<div class="absolute top-[88px] right-margin-edge bg-surface-container-lowest/40 backdrop-blur-lg border border-outline-variant/30 rounded-lg p-hud-padding flex flex-col gap-2 pointer-events-auto shadow-lg w-[220px]">
+<div class="flex justify-between items-center w-full">
+<span class="font-label-caps text-label-caps text-on-surface-variant tracking-widest">SIGNAL STABILITY</span>
+<span class="material-symbols-outlined text-surface-tint text-[16px]">wifi</span>
+</div>
+<!-- Meter -->
+<div class="w-full h-[6px] bg-surface-variant rounded-full overflow-hidden mt-1 relative">
+<!-- Glitch/noise effect could go here -->
+<div class="absolute top-0 left-0 h-full bg-surface-tint w-[78%] shadow-[0_0_10px_rgba(0,219,231,0.8)] transition-all duration-500 ease-out"></div>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-body-fixed text-[10px] text-on-surface-variant/50">NOMINAL</span>
+<span class="font-label-caps text-label-caps text-primary-fixed-dim">78%</span>
+</div>
+</div>
+<!-- Bottom Center: Controls Hint -->
+<div class="absolute bottom-margin-edge left-1/2 -translate-x-1/2 flex items-center gap-gutter">
+<div class="bg-surface-container/60 backdrop-blur-md border border-outline-variant/40 rounded-full px-4 py-2 flex items-center gap-3 shadow-lg pointer-events-auto">
+<div class="flex items-center gap-1">
+<kbd class="bg-surface-variant/80 text-on-surface font-label-caps text-label-caps px-2 py-1 rounded shadow-inner border-b border-surface-bright">SPACE</kbd>
+<span class="font-label-caps text-label-caps text-on-surface-variant ml-1">FLIP JUNCTION</span>
+</div>
+<div class="w-px h-4 bg-outline-variant/50"></div>
+<div class="flex items-center gap-1">
+<kbd class="bg-surface-variant/80 text-on-surface font-label-caps text-label-caps px-2 py-1 rounded shadow-inner border-b border-surface-bright">R</kbd>
+<span class="font-label-caps text-label-caps text-on-surface-variant ml-1">RESTART</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 5. Game State Overlays (Start / Pause) -->
+<!-- Start Screen Overlay (Visible initially to meet 'Start Game idle' requirement) -->
+<div class="absolute inset-0 bg-background/80 backdrop-blur-md z-[100] flex flex-col items-center justify-center transition-opacity duration-500" id="start-overlay">
+<div class="font-label-caps text-label-caps text-secondary-fixed-dim tracking-[0.3em] mb-4">NODE CONNECTION LOST</div>
+<h1 class="font-display-lg text-[64px] leading-none text-surface-tint drop-shadow-[0_0_15px_rgba(0,219,231,0.4)] tracking-tighter mb-12">SYSTEM STANDBY</h1>
+<button class="btn-cyber relative border border-surface-tint/50 bg-surface-tint/5 text-surface-tint font-label-caps text-label-caps text-[14px] px-8 py-4 rounded-sm tracking-widest overflow-hidden group" id="btn-start">
+<span class="relative z-10 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">power_settings_new</span>
+                INITIATE_ROUTING
+            </span>
+<!-- scanline effect on hover -->
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-surface-tint/20 to-transparent -translate-y-full group-hover:animate-[scan_1s_ease-in-out_infinite]"></div>
+</button>
+</div>
+<!-- Pause Screen Overlay (Hidden initially) -->
+<div class="hidden absolute inset-0 bg-background/80 backdrop-blur-sm z-[100] flex flex-col items-center justify-center" id="pause-overlay">
+<h2 class="font-display-lg text-display-lg text-on-surface tracking-widest mb-8 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">PAUSED</h2>
+<div class="flex flex-col gap-4 w-64">
+<button class="btn-cyber w-full border border-surface-tint/30 bg-surface/50 text-surface-tint font-label-caps text-label-caps py-3 rounded-sm tracking-widest" id="btn-resume">
+                RESUME_LINK
+            </button>
+<button class="btn-cyber w-full border border-outline-variant/30 bg-surface/50 text-on-surface font-label-caps text-label-caps py-3 rounded-sm tracking-widest hover:border-error hover:text-error hover:shadow-[0_0_10px_rgba(255,180,171,0.3)]">
+                ABORT_SEQUENCE
+            </button>
+</div>
+</div>
+<script>
+        // Minimal interactive logic for demonstration
+        document.addEventListener('DOMContentLoaded', () => {
+            const startOverlay = document.getElementById('start-overlay');
+            const btnStart = document.getElementById('btn-start');
+            
+            const pauseOverlay = document.getElementById('pause-overlay');
+            const btnPause = document.getElementById('btn-pause');
+            const btnResume = document.getElementById('btn-resume');
+
+            // Start Game
+            btnStart.addEventListener('click', () => {
+                startOverlay.style.opacity = '0';
+                setTimeout(() => {
+                    startOverlay.style.display = 'none';
+                }, 500);
+            });
+
+            // Pause Logic
+            btnPause.addEventListener('click', () => {
+                pauseOverlay.classList.remove('hidden');
+            });
+
+            btnResume.addEventListener('click', () => {
+                pauseOverlay.classList.add('hidden');
+            });
+
+            // Add simple keydown listener for visual feedback on HUD
+            document.addEventListener('keydown', (e) => {
+                if(e.code === 'Space') {
+                    // Flash spacebar keycap visually
+                    const spaceKey = document.querySelector('kbd:first-child');
+                    if(spaceKey) {
+                        spaceKey.classList.replace('bg-surface-variant/80', 'bg-surface-tint');
+                        spaceKey.classList.replace('text-on-surface', 'text-background');
+                        setTimeout(() => {
+                            spaceKey.classList.replace('bg-surface-tint', 'bg-surface-variant/80');
+                            spaceKey.classList.replace('text-background', 'text-on-surface');
+                        }, 150);
+                    }
+                }
+            });
+        });
+    </script>
+</body></html>
